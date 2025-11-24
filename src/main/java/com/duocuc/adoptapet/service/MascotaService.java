@@ -30,6 +30,7 @@ public class MascotaService {
     /**
      * Obtiene una mascota por su ID.
      */
+    @SuppressWarnings("null")
     public Optional<Mascota> obtenerPorId(Long id) {
         return mascotaRepository.findById(id);
     }
@@ -74,6 +75,7 @@ public class MascotaService {
     /**
      * Actualiza una mascota existente.
      */
+    @SuppressWarnings("null")
     public Optional<Mascota> actualizar(Long id, MascotaDTO mascotaDTO) {
         return mascotaRepository.findById(id).map(mascota -> {
             mascota.setNombre(mascotaDTO.getNombre());
@@ -92,6 +94,7 @@ public class MascotaService {
     /**
      * Alterna el estado de favorito de una mascota.
      */
+    @SuppressWarnings("null")
     public Optional<Mascota> toggleFavorito(Long id) {
         return mascotaRepository.findById(id).map(mascota -> {
             mascota.setEsFavorito(!mascota.getEsFavorito());
@@ -102,6 +105,7 @@ public class MascotaService {
     /**
      * Elimina una mascota por su ID.
      */
+    @SuppressWarnings("null")
     public boolean eliminar(Long id) {
         if (mascotaRepository.existsById(id)) {
             mascotaRepository.deleteById(id);

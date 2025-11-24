@@ -9,16 +9,17 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.Mockito;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
+@SuppressWarnings({"null"})
 class MascotaServiceTest {
 
     @Mock
@@ -73,19 +74,19 @@ class MascotaServiceTest {
 
     @Test
     void testCrear() {
-        when(mascotaRepository.save(any(Mascota.class))).thenReturn(mascota);
+        when(mascotaRepository.save(Mockito.<Mascota>any())).thenReturn(mascota);
 
         Mascota resultado = mascotaService.crear(mascotaDTO);
 
         assertNotNull(resultado);
         assertEquals("Max", resultado.getNombre());
-        verify(mascotaRepository, times(1)).save(any(Mascota.class));
+        verify(mascotaRepository, times(1)).save(Mockito.<Mascota>any());
     }
 
     @Test
     void testActualizar() {
         when(mascotaRepository.findById(1L)).thenReturn(Optional.of(mascota));
-        when(mascotaRepository.save(any(Mascota.class))).thenReturn(mascota);
+        when(mascotaRepository.save(Mockito.<Mascota>any())).thenReturn(mascota);
 
         mascotaDTO.setNombre("Rex");
         Optional<Mascota> resultado = mascotaService.actualizar(1L, mascotaDTO);
@@ -93,19 +94,19 @@ class MascotaServiceTest {
         assertTrue(resultado.isPresent());
         assertEquals("Rex", resultado.get().getNombre());
         verify(mascotaRepository, times(1)).findById(1L);
-        verify(mascotaRepository, times(1)).save(any(Mascota.class));
+        verify(mascotaRepository, times(1)).save(Mockito.<Mascota>any());
     }
 
     @Test
     void testToggleFavorito() {
         when(mascotaRepository.findById(1L)).thenReturn(Optional.of(mascota));
-        when(mascotaRepository.save(any(Mascota.class))).thenReturn(mascota);
+        when(mascotaRepository.save(Mockito.<Mascota>any())).thenReturn(mascota);
 
         Optional<Mascota> resultado = mascotaService.toggleFavorito(1L);
 
         assertTrue(resultado.isPresent());
         assertTrue(resultado.get().getEsFavorito());
-        verify(mascotaRepository, times(1)).save(any(Mascota.class));
+        verify(mascotaRepository, times(1)).save(Mockito.<Mascota>any());
     }
 
     @Test
